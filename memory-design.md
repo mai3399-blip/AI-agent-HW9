@@ -54,4 +54,4 @@ These choices match the homework examples and tests. T6 checks when an allergy c
 
 ## Bonus tools
 
-On request, `view_memories` lists the current family's records by category with their keys and values. For a specific deletion, `delete_memory` checks the category and key within that family. Allergy requests must go through `remove_allergy` with the same explicit confirmation rule.
+On request, `view_memories` describes the current family's records in plain English. The test helper `show_store` still prints the keys and values. Python matches a request to forget a preference to one saved record before calling `delete_memory`. If the match is unclear, it asks first. Allergy requests must go through `remove_allergy` with the same explicit confirmation rule.

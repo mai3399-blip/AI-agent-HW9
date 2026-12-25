@@ -234,3 +234,33 @@ Commit and push to main.
 
 Minimize tokens. Return only changes, validation results, limitations and commit hash.
 ```
+
+## Guest restrictions and bonus usability
+
+```text
+Live Colab results: T1–T3 and T5–T8 passed. Bonus deletion worked. T4 failed.
+
+Make targeted fixes only. Preserve the working architecture.
+
+1. Temporary guests:
+T4 incorrectly persisted the visiting sister as a permanent member. Distinguish household members from temporary visitors, including relatives. Never persist temporary guest information or dietary restrictions.
+
+2. Vegan filtering:
+T4 returned "I can't check every restriction against the available ingredient labels."
+Diagnose the extraction and validation flow. Normalize supported dietary restrictions before validation. Vegan must exclude meat, fish, eggs and dairy using the supplied recipe labels. Preserve safeguards for genuinely unsupported restrictions.
+T4 must return Vegetable Stir-Fry only, with no new permanent memories.
+
+3. Speaker identity:
+Keep relationship="self". Use an explicitly known speaker name when available. Otherwise retain a stable Self identifier. Never infer identity from family_id or hardcode Rina. Support replacing Self after an explicit introduction without duplicate records.
+
+4. Bonus usability:
+Keep show_store technical output unchanged. Make user-facing memory responses readable and natural instead of raw JSON. Support natural deletion requests such as "Forget that Sam dislikes mushrooms", resolving the correct record safely. Preserve allergy safeguards.
+Update the isolated bonus demonstration accordingly.
+
+Regression-test T1–T8, temporary guest variations, speaker identity and bonus operations offline. Verify Store contents as well as responses. No hardcoded test-specific behavior.
+
+Update memory-design.md only if necessary, explaining changes. Append this exact prompt to prompt.md.
+Commit and push to main.
+
+Return only root cause, changes, validation, limitations and commit hash. Minimize tokens.
+```
