@@ -159,3 +159,19 @@ Commit and push to main. Preserve existing design and original files.
 
 Minimize token usage. Return only changed files, validation results, commit hash, GitHub notebook URL and any blockers.
 ```
+
+## Public release audit
+
+```text
+Audit AI-agent-HW9 before making it public.
+
+Check all tracked files, notebook outputs and full Git history for secrets, credentials, connection strings and sensitive information.
+
+Verify the notebook works with a public repository without requiring GITHUB_TOKEN, using only OPENAI_API_KEY and SUPABASE_DB_URI from Colab Secrets.
+
+If safe, make the repository public and verify anonymous access to the notebook and recipes.json. Otherwise stop and report findings.
+
+Append this prompt to prompt.md, commit and push.
+
+Return only security status, repository visibility, verification results and direct Colab link. Minimize token usage.
+```
