@@ -1,6 +1,8 @@
 # Dinner memory design
 
-During the conversation, the model spots facts and events in what the user says and calls the right tool. Python checks the details and writes each record to PostgresStore. If something is unclear, the model asks first. There is no reflect step or conversation summary.
+During the conversation, the model fills in a Pydantic form with separate lists for facts, events, temporary restrictions and requests. Python checks the details and calls the tools. There is no reflect step or conversation summary.
+
+In two live runs, the model skipped either the dinner search or some family facts when it chose tool calls. Now Python checks for missing details and allows one retry. It verifies the changes in PostgresStore, refreshes the facts and runs only the requested searches. If a restriction is still unclear, the agent asks before suggesting dinner.
 
 Python gets both `family_id` and `today` only from `Context`. It uses today to work out dates like “yesterday.” Every turn starts with a recall node that searches the current family's members, allergies and preferences and gives those facts to the model. For keys, I lowercase names and ingredients, trim spaces and replace runs of spaces with one underscore.
 

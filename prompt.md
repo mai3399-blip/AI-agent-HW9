@@ -195,3 +195,42 @@ Append this prompt to prompt.md, commit and push.
 
 Return only root cause, fix, validation and commit hash. Minimize tokens.
 ```
+
+## Structured extraction
+
+```text
+Refactor the notebook's orchestration after reviewing both live T1 failures.
+
+First run: facts saved but no recipe suggestions.
+Second run: correct recipes but only Tom, Adam and Lily persisted. Missing speaker, allergy and preference. An irrelevant unknown-information response was appended.
+
+The current single-pass bind_tools approach can silently omit writes. The existing deterministic tools and filtering logic work when given correct inputs.
+
+Replace unreliable multi-tool planning with structured extraction using Pydantic and with_structured_output.
+
+Requirements:
+- Extract all independent permanent members, allergies, allergy removals, preferences, confirmed meals, feedback, temporary constraints and user requests into typed fields/lists.
+- Support multiple facts and requests in one message.
+- Use the model for semantic extraction and Python for validated deterministic execution through the existing nine tools.
+- Preserve LangGraph, chatbot, recall, PostgresStore, PostgresSaver, Context, existing namespaces, keys, filtering rules and bonus.
+- Execute all validated writes before refresh and dependent reads.
+- Verify intended writes against the Store. Detect incomplete extraction or unresolved restrictions before suggesting recipes. Never silently ignore allergy information.
+- Keep temporary restrictions separate from permanent facts.
+- Use Self for an unnamed speaker.
+- Only execute read actions explicitly relevant to the user's request. Remove the ambiguous "Ask for allergies by category" instruction.
+- Prevent irrelevant fallback messages.
+- Preserve explicit allergy removal safeguards and family isolation.
+- Prefer one structured model call per turn, with a bounded retry only when necessary.
+- No hardcoded test answers, names, dates or test-specific parsing.
+
+Update memory-design.md briefly to explain the orchestration refinement and why it was necessary, retaining the original memory design.
+
+Validate the complete graph offline with mocked structured model responses for T1-T8, checking both answers and Store contents. Include incomplete extraction and multiple simultaneous facts. Distinguish mocked tests from live validation.
+
+Preserve original files, exact test messages, restart instructions and graph visualization.
+
+Append this exact prompt to prompt.md.
+Commit and push to main.
+
+Minimize tokens. Return only changes, validation results, limitations and commit hash.
+```
