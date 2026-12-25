@@ -264,3 +264,24 @@ Commit and push to main.
 
 Return only root cause, changes, validation, limitations and commit hash. Minimize tokens.
 ```
+
+## Final Colab execution
+
+```text
+The final Colab execution is complete. All T1–T8 tests and the bonus passed.
+
+I replaced dinner_memory.ipynb with the executed Colab notebook and added supabase_store_after_T8.png to the project root.
+
+1. Verify Git status and compare notebook code against the previous commit. Preserve all genuine execution outputs.
+2. Verify the graph visualization, T1–T8 answers, show_store outputs and bonus results are present.
+3. Verify the screenshot contains the expected eight records after T8.
+4. Embed the screenshot in a Markdown cell immediately after T8 and before the bonus, titled "Supabase Store After T8". Ensure it renders in GitHub and Colab. Keep the original screenshot file.
+5. Check all new files, outputs and metadata for exposed credentials or sensitive information.
+6. Append this exact prompt to prompt.md.
+
+Do not rerun cells, fabricate outputs, modify agent logic or write the reflection yet.
+
+If validation passes, commit and push to main. Otherwise report issues before pushing.
+
+Return only validation results, commit hash, synchronization status and any missing requirements. Minimize tokens.
+```
