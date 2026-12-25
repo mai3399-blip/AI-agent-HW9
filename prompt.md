@@ -53,3 +53,22 @@ Do not implement code yet. Check for secrets, stage relevant files and commit. D
 
 Minimize token usage. Return only status, filenames and commit hash.
 ```
+
+## GitHub setup
+
+```text
+Work in AI-agent-HW9.
+
+Verify Git status and GitHub authentication.
+Create a private GitHub repository named AI-agent-HW9 under my authenticated account, unless it already exists.
+
+Set the default branch to main and configure origin safely.
+
+Append this exact prompt to prompt.md.
+Commit the changes and push main to GitHub.
+
+Do not modify existing files except prompt.md.
+Do not force push or overwrite existing repositories.
+
+Return only repository URL, commit hash and synchronization status. Minimize token usage.
+```
