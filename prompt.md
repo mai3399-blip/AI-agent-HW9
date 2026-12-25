@@ -72,3 +72,20 @@ Do not force push or overwrite existing repositories.
 
 Return only repository URL, commit hash and synchronization status. Minimize token usage.
 ```
+
+## Homework alignment
+
+```text
+Update memory-design.md only:
+
+- Replace invented Maya examples and 2026 dates with the actual homework examples: Adam (son), Adam allergic to nuts, Tom dislikes mushrooms, Tomato Pasta eaten on 2027-03-01. Update all related keys, values and references.
+- Allow allergy removal after an explicit, unambiguous statement that the allergy ended, including the doctor's confirmation in T6. Uncertain statements must not remove allergies.
+- Require memory updates to finish before recipe searches, preventing parallel execution of dependent tools.
+- State that recipes are filtered exclusively from recipes.json using Python, never pasted into prompts. No RAG or embeddings.
+- Briefly explain these design refinements as homework alignment.
+
+Preserve everything else. Append this exact prompt to prompt.md.
+Commit and push both files to main. No implementation yet.
+
+Return only commit hash and status. Minimize token usage.
+```
