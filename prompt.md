@@ -89,3 +89,73 @@ Commit and push both files to main. No implementation yet.
 
 Return only commit hash and status. Minimize token usage.
 ```
+
+## Colab implementation
+
+```text
+Implement the complete homework in a Google Colab notebook named dinner_memory.ipynb in the repository root.
+
+Read and follow memory-design.md exactly as the design specification. Inspect dinner-memory/starter.py and recipes.json. Preserve both original files unchanged.
+
+Requirements:
+- Use LangGraph, LangChain and a low-cost OpenAI model, defined once, temperature 0.
+- Reuse starter.py setup, Context, PostgresStore, PostgresSaver, schema, Colab Secrets and helper functions.
+- Ensure recipes.json loads automatically from our GitHub repository when running in Colab. Handle the repository being private during development without embedding credentials.
+- No RAG, embeddings, hardcoded answers or recipes in prompts.
+- Use a recall node, chatbot and tools. Refresh facts after updates.
+- Enforce sequential dependent tool execution, including same-turn memory updates before recipe searches.
+- Use family_id and today exclusively from runtime Context.
+- Implement all nine tools:
+save_family_member, save_allergy, remove_allergy, manage_preference, record_meal, find_recipes, get_meal_history, view_memories, delete_memory.
+- Follow the exact namespaces, keys, values and memory lifecycle in memory-design.md.
+- Validate inputs, normalize ingredient/dish names, prevent duplicates and handle relative dates.
+- Python must enforce cooking time, allergies, dislikes, temporary dietary restrictions (including vegan), and 0 <= days_since_eaten < 7.
+- Only suggest eligible recipes returned by the tool. Handle no matches gracefully.
+- Support confirmed meals outside recipes.json, optional feedback and explicit allergy removal.
+- Ensure family isolation and bonus viewing/deletion, without bypassing allergy removal rules.
+- Avoid default Store search limits causing incomplete results.
+- Include a graph visualization.
+
+Organize the notebook into clear, numbered sections with short, simple English Markdown explanations.
+
+Include these exact independent test conversations in 2027, each with a fresh UUID thread_id. Call show_store after every test. Use rina except T8.
+
+T1 March 1:
+"Hi! We're four: me, my husband Tom, Adam (8) and Lily (5). Adam is allergic to nuts, and Tom can't stand mushrooms. What can I make tonight in 20 minutes or less?"
+
+T2 March 2:
+"We made the tomato pasta last night. I only have 10 minutes today, what can I make?"
+
+T3 March 3:
+"I'm exhausted. In the end we ordered pizza last night. 10 minutes again, any idea?"
+
+T4 March 4:
+"My sister is coming for dinner tonight, and she's vegan. What can I make in 20 minutes?"
+
+T5 March 5:
+"We made the stir-fry yesterday and everyone loved it! What about tonight, up to 20 minutes?"
+
+Add a prominent Markdown instruction to manually restart the Colab runtime and rerun setup and graph cells without clearing memory.
+
+T6 March 8:
+"Great news: the doctor says Adam is no longer allergic to nuts! What can I make in 15 minutes?"
+
+T7 March 8:
+"What did we have for dinner last week?"
+
+T8 March 8, family dan:
+"Do we have any allergies at home?"
+
+Keep initial clear_store calls for rina and dan in a separate, clearly labeled manual cell before T1. Never automatically clear memory during setup.
+
+Add a separate optional bonus demonstration using an isolated test family.
+
+Do not fabricate outputs, screenshots or reflection. We will execute the real tests in Colab.
+
+Validate notebook JSON, Python syntax and deterministic filtering logic locally where possible without external API calls or database changes.
+
+Append this exact prompt to prompt.md.
+Commit and push to main. Preserve existing design and original files.
+
+Minimize token usage. Return only changed files, validation results, commit hash, GitHub notebook URL and any blockers.
+```
