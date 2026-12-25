@@ -285,3 +285,39 @@ If validation passes, commit and push to main. Otherwise report issues before pu
 
 Return only validation results, commit hash, synchronization status and any missing requirements. Minimize tokens.
 ```
+
+## README and final submission audit
+
+```text
+Create a concise README.md (or update it if it exists) with the homework title, GitHub and Colab links, brief setup instructions, repository contents, final test results (8/8 passed), bonus and the reflection below.
+
+Preserve the reflection exactly as written:
+
+## Reflection
+
+### 1. Which test failed first, and was it a problem of saving, reading or using the memory?
+
+T1 was the first test that failed because the agent saved the family information but did not use it to suggest meals. After a few attempts, I changed the process so the model collects the information in a clear structure (Structured Output), and the code saves it, reads the updated memory and then searches for suitable recipes.
+
+### 2. What did the agent save that it shouldn't have?
+
+In T4, the agent saved Rina's sister as a permanent family member, even though she was only visiting for dinner. I added a check in the code to prevent saving temporary guests and to use their dietary restrictions only for the current recipe search.
+
+### 3. How is your design different from the one in class, and why?
+
+In class, we saved facts and a summary of the last conversation using reflect, while I divided the memory into four categories – family members, allergies, preferences and meals. Instead of summarizing each conversation, I saved only meals the family actually ate, together with their dates, so the code could exclude meals eaten less than seven days ago without excluding meals that were only suggested.
+
+Append this exact prompt to prompt.md.
+
+Perform a final submission audit:
+- Public repository and accessible notebook links.
+- Complete memory-design.md and prompt.md.
+- Graph, eight genuine test outputs, bonus and embedded Supabase screenshot.
+- Design and implementation consistency.
+- No exposed secrets in files, outputs or Git history.
+
+Do not modify the notebook, outputs or agent logic.
+Commit and push to main.
+
+Return only audit results, final links, commit hash and remaining issues. Minimize tokens.
+```
