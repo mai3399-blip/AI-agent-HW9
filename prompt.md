@@ -175,3 +175,23 @@ Append this prompt to prompt.md, commit and push.
 
 Return only security status, repository visibility, verification results and direct Colab link. Minimize token usage.
 ```
+
+## T1 live execution fix
+
+```text
+T1 failed in live Colab execution.
+
+The agent saved all four members, Adam's nut allergy and Tom's mushroom dislike, but returned only technical "Saved..." messages without suggesting dinner. Rina was stored as "Me".
+
+Inspect the graph routing, tool execution, recall, system prompt and final response logic. Identify the root cause before changing anything.
+
+Ensure the agent completes all requested actions within one turn, processes memory updates before recipe searches, and returns natural answers using eligible recipes.
+
+Handle self-references consistently without inventing identities or hardcoding test answers.
+
+Preserve the original design and all other functionality. Validate offline where possible.
+
+Append this prompt to prompt.md, commit and push.
+
+Return only root cause, fix, validation and commit hash. Minimize tokens.
+```
