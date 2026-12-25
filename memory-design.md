@@ -15,6 +15,8 @@ This is semantic memory because it describes who belongs to the family. When the
 
 Recall helps the model connect “my son” to Adam each turn. A relationship correction updates the same key. On request, `delete_memory` removes that member record. Removing a member never silently clears an allergy.
 
+In T1, the speaker says “me” without giving her name. Since `family_id` identifies the family, I use `Self` as a temporary name and `self` as the key and relationship. When she introduces herself, the agent updates the name and key and keeps the relationship as `self`.
+
 ## Allergies
 
 An allergy is a lasting safety fact, so it belongs in semantic memory. When the user says “Adam is allergic to nuts,” Python calls `save_allergy`.
