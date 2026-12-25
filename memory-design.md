@@ -1,0 +1,51 @@
+# Dinner memory design
+
+During the conversation, the model spots facts and events in what the user says and calls the right tool. Python checks the details and writes each record to PostgresStore. If something is unclear, the model asks first. There is no reflect step or conversation summary.
+
+Python gets both `family_id` and `today` only from `Context`. It uses today to work out dates like “yesterday.” Every turn starts with a recall node that searches the current family's members, allergies and preferences and gives those facts to the model. For keys, I lowercase names and ingredients, trim spaces and replace runs of spaces with one underscore.
+
+## Members
+
+This is semantic memory because it describes who belongs to the family. When the user says “Maya is my daughter,” the model calls `save_family_member`. It saves every permanent member, even someone with no food restrictions.
+
+- Namespace `(family_id, "members")`, key `normalized_name`
+- Example key `maya` holds `{"name":"Maya","relationship":"daughter"}`
+
+Recall helps the model connect “my daughter” to Maya each turn. A relationship correction updates the same key. On request, `delete_memory` removes that member record. Removing a member never silently clears an allergy.
+
+## Allergies
+
+An allergy is a lasting safety fact, so it belongs in semantic memory. When the user says “Maya is allergic to nuts,” the model calls `save_allergy`.
+
+- Namespace `(family_id, "allergies")`, key `member:allergen`
+- Example key `maya:nuts` holds `{"member":"Maya","allergen":"nuts"}`
+
+Recall loads allergies each turn. The recipe tool checks them again before filtering. Repeating an allergy updates the same record. A different allergen gets its own key. Only an explicit, unambiguous request like “Remove Maya's nut allergy” allows `remove_allergy` to delete it. “Maya likes nuts now” leaves it in place.
+
+## Preferences
+
+This is semantic memory because a regular like or dislike helps with future dinners. For “Maya dislikes mushrooms,” the model calls `manage_preference`.
+
+- Namespace `(family_id, "preferences")`, key `member:ingredient`
+- Example key `maya:mushrooms` holds `{"member":"Maya","ingredient":"mushrooms","preference":"dislike"}`
+
+Recall reads preferences each turn, and the recipe tool checks the latest ones when searching. If Maya starts liking mushrooms, the same tool changes the value to `like`. If she no longer cares, it removes the record.
+
+## Meals
+
+Meals are episodic memory because they describe what happened on a particular day. For “We had pizza yesterday and loved it,” the model calls `record_meal`. I save every confirmed meal, including pizza even though it is missing from `recipes.json`.
+
+- Namespace `(family_id, "meals")`, key `date:normalized_dish`
+- Example key `2026-05-10:pizza` holds `{"date":"2026-05-10","dish":"Pizza","feedback":"Loved it"}`. Feedback is optional.
+
+When asked about past dinners, `get_meal_history` searches meals by date and lists the newest first. The recipe tool also reads recent meals on each search. Later feedback updates the same key. I rejected random UUIDs because mentioning the same dinner twice could create duplicates. Pizza on another date gets a separate key. To correct a wrong date or dish, delete the mistaken record with `delete_memory` and record the corrected meal.
+
+## Choosing dinner
+
+Each time the model calls `find_recipes`, Python reads allergies, preferences and recent meals directly from the store so changes made earlier in the same turn count. Python checks recipe ingredients against allergies, dislikes and guest restrictions, applies the cooking time limit and favors likes among the remaining options. It also skips dishes eaten less than seven days ago. A dish eaten on May 10 is eligible again on May 17.
+
+Guest restrictions apply to the visit, and available cooking time can change every night. I use both for the current request only. A passing mood says little about lasting tastes. A suggestion alone never goes into meal history because the family might choose something else.
+
+## Bonus tools
+
+On request, `view_memories` lists the current family's records by category with their keys and values. For a specific deletion, `delete_memory` checks the category and key within that family. Allergy requests must go through `remove_allergy` with the same explicit confirmation rule.
